@@ -2,7 +2,7 @@
 
 # AutoForge
 
-### Automotive Cloud Security & GRC on AWS — Automated Threat Detection, Forensics & Audit-Ready Compliance (TISAX, C5, ISO 27001, SOC 2, NIS2, DORA)
+### Automotive Cloud Security & GRC on AWS - Automated Threat Detection, Forensics & Audit-Ready Compliance (TISAX, C5, ISO 27001, SOC 2, NIS2, DORA)
 
 *"From Werk to Cloud: Codifying Automotive Quality into Automated AWS Security."*
 
@@ -25,7 +25,7 @@
 
 <div align="center">
 
-![AutoForge](visuals/autoforge-architecture.png)
+![AutoForge](visuals/autoforge-architecture.jpg)
 
 </div>
 
@@ -33,13 +33,13 @@
 
 ## How It Stops Real Attacks
 
-- Zero Trust Enforcement: No standing admin. SCPs + Permission Boundaries block privilege escalation by design, not by policy.
-- Threat Detection: GuardDuty + Custom Analytics designed to flag exfiltration, crypto-mining, and privilege escalation within minutes of occurrence.
-- Immutable Forensics: CloudTrail → KMS-encrypted, WORM-locked S3. Evidence survives even if an attacker gains Global Admin.
-- Incident Response: Automated playbooks for S3 exfiltration & IAM compromise, built for fast triage and containment.
-- DevSecOps Gate: Terraform + tfsec + Checkov. A non-compliant resource never reaches AWS.
-- Audit-Ready by Design: One-click evidence export mapped to TISAX, C5, SOC 2, NIS2, DORA, replacing what's normally weeks of manual audit prep.
-- Production-Grade Lab: A multi-account AWS Organization modeled after a real automotive enterprise structure, not a single-account demo.
+*Zero Trust Enforcement*: No standing admin. SCPs + Permission Boundaries block privilege escalation by design, not by policy.
+*Threat Detection*: GuardDuty + Custom Analytics designed to flag exfiltration, crypto-mining, and privilege escalation within minutes of occurrence.
+*Immutable Forensics*: CloudTrail → KMS-encrypted, WORM-locked S3. Evidence survives even if an attacker gains Global Admin.
+*Incident *Response*: Automated playbooks for S3 exfiltration & IAM compromise, built for fast triage and containment.
+*DevSecOps Gate*: Terraform + tfsec + Checkov. A non-compliant resource never reaches AWS.
+*Audit-Ready by Design*: One-click evidence export mapped to TISAX, C5, SOC 2, NIS2, DORA, replacing what's normally weeks of manual audit prep.
+*Production-Grade Lab*: A multi-account AWS Organization modeled after a real automotive enterprise structure, not a single-account demo.
 
 ## From Werk to Cloud
 
@@ -89,35 +89,41 @@ AutoForge started from a simple observation during my time at BMW Group Werk Lei
 
 ### 01. Prototype Protection
 **AWS S3 + KMS + Object Lock**
+
 Automotive IP is high-value and hard to replace, so this module is built around one goal: nothing gets deleted, altered, or held ransom without a trace. It combines server-side KMS encryption, S3 Object Lock (WORM), versioning, and tightly scoped access policies.
 
 ### 02. Access Control & Identity Security
 **AWS Organizations + SCPs + IAM Access Analyzer + Secrets Manager**
+
 Most cloud breaches trace back to identity, not infrastructure, so this is where least privilege gets enforced. Service Control Policies restrict what accounts can do at the root level, IAM Access Analyzer flags overly broad permissions, Secrets Manager handles rotation, and region restrictions close off unused attack surface.
 
 ### 03. Forensics Vault
 **AWS CloudTrail + AWS Config**
+
 Every serious security question eventually comes down to: *who changed what, when, and from where?* This module makes sure there's always an answer organization-wide CloudTrail logging, full configuration history, and the ability to reconstruct a timeline for any change.
 
 ### 04. Threat Detection & Security Monitoring
 **Amazon GuardDuty + AWS Security Hub**
+
 Continuous monitoring for the things that actually matter: credential compromise, suspicious API calls, malware behavior, privilege escalation attempts, and unauthorized access patterns, all consolidated into a single security posture view.
 
 ### 05. Evidence Automation Engine
 **AWS Lambda Compliance Evidence Generator**
+
 Audit prep is usually the most manual, most dreaded part of compliance work. This module automates it, collecting findings continuously and generating an audit-ready `SOC2_Evidence_Report.pdf` on its own, cutting down the scramble before every audit cycle.
 
 ### 06. Multi-Cloud Posture
 **Microsoft Defender for Cloud integration**
+
 Most real environments aren't single-cloud, so this module connects the AWS account to Defender for Cloud and compares posture side by side, AWS Security Hub Secure Score against Microsoft Secure Score to see how the same environment scores across two different frameworks.
 
 ## Real-World Validation
 
 Controls in this project aren't just deployed, they've been exercised against real conditions, not just written to pass a checklist:
 
-- **Controlled credential-exposure test**: a scoped-down, zero-permission IAM key was deliberately exposed to observe real-world scanning/exploitation attempts in the wild, with a hard billing alarm as a safety limit. The resulting GuardDuty finding was handled end-to-end using the `IR-02-iam-credential-leak.md` playbook detection, triage, containment, and evidence preservation, all logged with timestamps.
-- **Live exposure monitoring**: internet-facing resources in the lab are routinely scanned by automated bots within minutes of going live, generating genuine (not scripted) GuardDuty and Security Hub findings.
-- Findings, response timelines, and remediation evidence from these exercises are stored in `/evidence`.
+*Controlled credential-exposure test*: a scoped-down, zero-permission IAM key was deliberately exposed to observe real-world scanning/exploitation attempts in the wild, with a hard billing alarm as a safety limit. The resulting GuardDuty finding was handled end-to-end using the `IR-02-iam-credential-leak.md` playbook detection, triage, containment, and evidence preservation, all logged with timestamps.
+*Live exposure monitoring*: internet-facing resources in the lab are routinely scanned by automated bots within minutes of going live, generating genuine (not scripted) GuardDuty and Security Hub findings.
+*Findings*: Response timelines, and remediation evidence from these exercises are stored in `/evidence`.
 
 This keeps the project closer to a live security operations exercise than a static configuration demo.
 
