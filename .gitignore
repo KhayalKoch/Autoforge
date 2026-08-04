@@ -28,6 +28,12 @@ evidence/*.json
 evidence/*.csv
 evidence/*.pdf
 !evidence/.gitkeep
+!evidence/manifests/
+!evidence/manifests/*.json
+!evidence/s3-object-lock.json
+!evidence/cloudtrail-config-summary.json
+!evidence/guardduty-findings-export.csv
+!evidence/ir-02-timeline.md
 
 # OS / Editor
 .DS_Store
