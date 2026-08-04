@@ -34,11 +34,17 @@
 ## How It Stops Real Attacks
 
 *Zero Trust Enforcement*: No standing admin. SCPs + Permission Boundaries block privilege escalation by design, not by policy.
+
 *Threat Detection*: GuardDuty + Custom Analytics designed to flag exfiltration, crypto-mining, and privilege escalation within minutes of occurrence.
+
 *Immutable Forensics*: CloudTrail → KMS-encrypted, WORM-locked S3. Evidence survives even if an attacker gains Global Admin.
+
 *Incident *Response*: Automated playbooks for S3 exfiltration & IAM compromise, built for fast triage and containment.
+
 *DevSecOps Gate*: Terraform + tfsec + Checkov. A non-compliant resource never reaches AWS.
+
 *Audit-Ready by Design*: One-click evidence export mapped to TISAX, C5, SOC 2, NIS2, DORA, replacing what's normally weeks of manual audit prep.
+
 *Production-Grade Lab*: A multi-account AWS Organization modeled after a real automotive enterprise structure, not a single-account demo.
 
 ## From Werk to Cloud
