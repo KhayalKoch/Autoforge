@@ -1,0 +1,49 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+*.tfplan
+*.tfvars
+!example.tfvars
+crash.log
+crash.*.log
+
+# AWS credentials / secrets
+.aws/
+*.pem
+*.key
+credentials
+config
+*_rsa
+*_rsa.pub
+.env
+.env.*
+secrets.json
+secrets.yml
+
+# Evidence / findings (may contain account-specific data)
+evidence/*.json
+evidence/*.csv
+evidence/*.pdf
+!evidence/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Python (if used for Lambda/scripts)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (if used anywhere)
+node_modules/
