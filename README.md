@@ -6,7 +6,7 @@
 
 **From Production Dependency to Digital Resilience.**
 
-AutoForge cuts an AWS workload off from its DynamoDB ledger on purpose, recovers it in Azure from the last validated checkpoint, replays only what was lost, and seals the result in signed evidence that can be verified offline.
+AutoForge cuts an *AWS* workload off from its DynamoDB ledger on purpose, recovers it in *Azure* from the last validated checkpoint, replays only what was lost, and seals the result in signed evidence that can be verified offline.
 
 </div>
 
@@ -18,6 +18,8 @@ AutoForge cuts an AWS workload off from its DynamoDB ledger on purpose, recovers
 ![Python](https://img.shields.io/badge/Python-Workload%20%26%20Verification-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Containerized%20Workload-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![KMS](https://img.shields.io/badge/KMS-Signed_Evidence-FF9900?style=flat-square)
+
+</div>
 
 <div align="center">
 
@@ -34,12 +36,10 @@ AutoForge cuts an AWS workload off from its DynamoDB ledger on purpose, recovers
 *A successful test must not bypass security controls. A successful result is not sufficient unless its evidence can be independently verified.*
 
 **1. Four-Eyes Approval**
-
 Requester and Approver are separate identities. Self-approval is rejected. Requests remain `PENDING` until an authorized approval decision. Approved access is scoped and limited to five minutes.
 
 **2. Security Precondition Gate**
-
-*Before a controlled failure test executes, three security boundaries must pass:*
+Before a controlled failure test executes, three security boundaries must pass:
 
 - IAM isolation
 - Evidence storage protection
@@ -48,26 +48,18 @@ Requester and Approver are separate identities. Self-approval is rejected. Reque
 A failed or incomplete check blocks execution. The gate result is retained as part of the evidence record.
 
 **3. Evidence Integrity**
-
-*JSON artifacts are canonicalized using RFC 8785, hashed with SHA-256, and signed using AWS KMS asymmetric ECDSA P-256. Evidence is stored in S3 with Object Lock protection.*
+JSON artifacts are canonicalized using RFC 8785, hashed with SHA-256, and signed using AWS KMS asymmetric ECDSA P-256. Evidence is stored in S3 with Object Lock protection.
 
 **4. Independent Offline Verification**
-
 A separate verifier checks the evidence package against a pinned trusted public key. It uses no AWS or Azure SDKs and requires no cloud account access.
 Tampered evidence returns `INVALID`. Missing mandatory evidence returns `INCOMPLETE`.
 A valid signature confirms the integrity of the signed content and its verification against the trusted public key. It does not establish that the original source data was truthful.
 
 ## From Werk to Cloud: I Went To Find The Problem.
 
-I went to BMW Group Plant Leipzig on purpose, not to work on the line, but to see it through a security and resilience lens: where does a system break when one dependency disappears?
+I went to BMW Group Plant Leipzig on purpose, not to work on the line, but to see it through a security and resilience lens: where does a system break when one dependency disappears? I saw it when a whole line went quiet because one part didn't arrive, with everything else ready and still nothing moving, and it was never about a broken machine, it was about dependence. That is exactly how the cloud fails. Perfect code, healthy infrastructure, green deployment and the business stops the moment one critical service disappears. In Leipzig it was a physical part. In AutoForge it is access to an *AWS* DynamoDB ledger.
 
-I saw it when a whole line went quiet because one part didn't arrive, with everything else ready and still nothing moving, and it was never about a broken machine, it was about dependence.
-
-That is exactly how the cloud fails. Perfect code, healthy infrastructure, green deployment and the business stops the moment one critical service disappears. In Leipzig it was a physical part. In AutoForge it is access to an *AWS* DynamoDB ledger.
-
-So I built AutoForge to prove it, not to claim it. I built a test supplier payment system in *AWS*, blocked its DynamoDB access, restored the last checkpoint in *Azure*, replayed only the missing payments, checked for missing or duplicate payments, and sealed the result in a signed evidence file that can be verified offline.
-
-Because neither a plan nor a deployment proves anything - only a tested, measured and independently verifiable recovery does.
+So I built AutoForge to prove it, not to claim it. I built a test supplier payment system in *AWS*, blocked its DynamoDB access, restored the last checkpoint in *Azure*, replayed only the missing payments, checked for missing or duplicate payments, and sealed the result in a signed evidence file that can be verified offline. Because neither a plan nor a deployment proves anything - only a tested, measured and independently verifiable recovery does.
 
 *AutoForge is an independent personal project born from what I witnessed at BMW Group Plant Leipzig. It is not affiliated with, commissioned by, or endorsed by BMW Group.*
 ---
@@ -93,49 +85,25 @@ I did not start with a demo. I started with the security foundation. AWS account
 
 ---
 
-## What AutoForge Is Designed to Verify
-
-**Automotive Supplier Financial Workflow** - A Python application implements a business-realistic supplier finance process covering invoice submission, invoice validation, approval, payment instruction creation, payment processing, and settlement recording. The workflow follows defined financial transaction rules and uses controlled test records. No real money is transferred.
-**Independent Test Harness** - Maintains the expected transaction set independently from the AWS workload. It provides the reference data needed to evaluate recovery and reconciliation.
-**AWS Primary Workload** - A Dockerized Python Financial Transaction Processor runs on EC2 and records supplier invoice and payment transaction states in an AWS DynamoDB ledger. Unique transaction IDs, idempotency keys, financial record references, and explicit state transitions are used to track processing and prevent duplicate business outcomes.
-**Controlled Dependency Failure** - After approval and security precondition checks, a separately privileged operator applies a pre-created test-only restriction to the processor's DynamoDB access. CloudTrail records the relevant administrative activity. The failure is limited to the intended workload identity.
-**Azure Recovery Environment** - Azure Container Apps runs the same recorded Docker image digest as the AWS workload. Entra Managed Identity authorizes access to the recovery resources. Azure Blob Storage holds the validated checkpoint.
-**Checkpoint Restoration & Replay** - The system restores the last validated checkpoint and replays transactions after its recorded watermark from the independent Test Harness.
-**Business-Level Reconciliation** - The recovered transaction set is compared with the expected transaction set. Missing transactions, replay attempts, duplicate business outcomes, ordering errors, and invalid state transitions are identified separately.
-**Measured Recovery** - RTO, RPO outcome, checkpoint lag, and recovery gap are calculated against predefined scenario objectives. RTO ends only after the first successful, business-validated supplier financial transaction is processed and recorded in Azure.
-**Regulatory Evidence Mapping** - A versioned Regulatory Mapping Matrix connects selected ISO/IEC 27001, TISAX / VDA ISA, NIS2, GDPR, and CRA requirements to relevant implemented controls, executed tests, and evidence. Legal and organizational requirements remain outside the technical assessment.
-**Independent Transaction Test Harness** - Maintains an independent reference record of expected supplier invoices, payment instructions, transaction states, and settlement outcomes. It is isolated from the AWS transaction processor and provides the reference data used to verify recovery and reconciliation.
-
----
-
 ## Business Flow
 
-AutoForge delivers a business-realistic financial workflow designed for automotive suppliers, going beyond a generic order-processing demonstration.
+It is a supplier payment flow, with real business rules and test data.
 
-The workflow covers the end-to-end supplier finance lifecycle:
+It follows one invoice from start to finish:
 
-Supplier invoice submission and validation
-Invoice reference and amount consistency checks
-Duplicate invoice detection
-Invoice approval and rejection
-Payment instruction creation
-Payment processing state transitions
-Simulated settlement recording
-Transaction idempotency and duplicate outcome prevention
-Financial record reconciliation following cloud dependency failure
-The application operates on controlled test records governed by realistic supplier finance business rules. It does not integrate with real supplier ERP systems, banking networks, payment gateways, or production financial systems. No real funds are transferred, and no confidential third-party financial data is processed.
+- Invoice arrives and is validated
+- Reference and amount are checked for consistency
+- Duplicates are detected and blocked
+- Invoice is approved or rejected
+- Payment instruction is created
+- Payment moves through its states
+- Settlement is recorded
+- Idempotency prevents the same payment from being counted twice
+- After a cloud failure, the ledger is reconciled — what survived, what is missing, what came back twice
 
-Its purpose is to verify the integrity, consistency, and recoverability of the financial transaction workflow, rather than to operate a live payment service.
+No real ERP, no banking network, no real money. Only controlled test records, so the test proves the logic, not the integration.
 
-## Controlled Validation
-
-I distinguish completed Faza 1 security tests from Faza 2 recovery tests that are still being implemented. I only claim results that have actually been tested.
-
-**IAM Boundaries** - I attempted to delete a protected S3 object as Requester. Access was denied. I attempted to modify the KMS key policy. Access was denied. Permission boundaries enforced the intended restrictions.
-**Four-Eyes Approval** - I tested self-approval and unauthorised access; both were rejected. A separate Approver identity approved the request, granting temporary access for five minutes. Expiration was tested.
-**Evidence Storage** - I attempted to delete a protected Object Lock object. The operation was denied.
-**Break-Glass** - Emergency access requires MFA. Its use triggers an EventBridge-to-SNS alert. This control is configured, not merely planned.
-**Access Control** - An unauthenticated API request was rejected.
+The point is not to run payments. The point is to prove that after a failure, the payment flow can still be trusted.
 
 ---
 
@@ -170,89 +138,6 @@ Protected evidence access is governed by a recorded Four-Eyes Approval Gate. Req
 
 ---
 
-## Faza 1 Live Demo - Four-Eyes Approval & Security Testing
-
-*Try To Break It - This Is What Happens*
-
-### Requester - Requesting Is Not Access
-
-```http
-POST /request
-Content-Type: application/json
-```
-
-```json
-{
-  "object_key": "tenants/<TENANT>/evidence/<FILE>",
-  "reason": "audit review",
-  "object_version_id": "<VERSION_ID>"
-}
-```
-
-**Response:**
-```text
-REQ-<EXAMPLE>
-status: PENDING
-```
-
-**What happens:** The system creates a pending request. No download URL is issued and no file is returned.
-
-*Requesting access does not grant access.*
-
-### Approver - A Separate Identity Must Approve
-
-```http
-POST /approve/REQ-<EXAMPLE>
-Content-Type: application/json
-```
-
-```json
-{
-  "decision_reason": "approved for audit"
-}
-```
-
-**Response:**
-```text
-status: APPROVED
-```
-
-**What happens:** The system checks that the approver is not the requester and that the request is still `PENDING`. Self-approval and invalid state transitions are rejected.
-
-*The requester cannot approve their own request.*
-
-### Requester - Temporary, Version-Specific Access
-
-```http
-GET /access/REQ-<EXAMPLE>
-```
-
-**Response:**
-```text
-200 OK
-presigned_url: <TEMPORARY_URL>
-expires_in: 300 seconds
-```
-
-**What happens:** The system verifies approval status, request expiry and requester identity before issuing a five-minute pre-signed URL for the requested object version.
-
-*Access is temporary, identity-checked and tied to the requested evidence version.*
-
-### Negative Tests - What Gets Blocked
-
-| Test | Expected result |
-|---|---|
-| Requester approves own request | `403 Forbidden` |
-| Unauthenticated API request | `401 Unauthorized` |
-| Approve the same request twice | `409 Conflict` |
-| Access an expired request | `403 Forbidden` |
-| Download before approval | `403 Forbidden` |
-| Access another user's request | `403 Forbidden` |
-
-**The security principle:** Approval is not a formality. It is an enforced access-control decision, tested against both permitted and rejected operations.
-
----
-
 ## FAZA 2 - In Build
 
 ### AWS Fails On Purpose. Azure Proves It Survived.
@@ -277,112 +162,14 @@ Operational success and evidence integrity are evaluated separately throughout. 
 
 ### The Azure Baseline
 
-Azure is not treated as a demo environment. It is built to the same security standard as Faza 1, with identity, network, and validation designed as one system.
-
-Identity is built on Entra ID RBAC, PIM, and Managed Identity, with no long-lived secrets and no standing privileged access. The Four-Eyes control model from Faza 1 is carried into Azure, not reinvented. The network is segmented with VNet and NSG enforcement, with Private Endpoint for Blob Storage and Key Vault for secrets and keys, so checkpoints remain isolated, protected, and access-controlled before recovery is ever attempted. Validation is enforced through Terraform and Checkov, with GitHub Actions and OIDC keyless deployment, under a fail-closed rule: a policy violation blocks deployment, and uncertainty is never reported as success. A missing artifact becomes INCOMPLETE. An API error becomes UNVERIFIABLE. It never becomes a PASS.
+Azure is not treated as a demo environment. It is built to the same security standard as Faza 1, with identity, network, and validation designed as one system. Identity is built on Entra ID RBAC, PIM, and Managed Identity, with no long-lived secrets and no standing privileged access. The Four-Eyes control model from Faza 1 is carried into Azure, not reinvented. The network is segmented with VNet and NSG enforcement, with Private Endpoint for Blob Storage and Key Vault for secrets and keys, so checkpoints remain isolated, protected, and access-controlled before recovery is ever attempted. Validation is enforced through Terraform and Checkov, with GitHub Actions and OIDC keyless deployment, under a fail-closed rule: a policy violation blocks deployment, and uncertainty is never reported as success. A missing artifact becomes INCOMPLETE. An API error becomes UNVERIFIABLE. It never becomes a PASS.
 
 ### From Technical Proof To Regulatory Evidence
 
-Faza 1 proved what happened. Faza 2 proves what it means for assessment.
-
-A single versioned matrix governs this mapping, connecting each framework requirement to a technical control, a test, an evidence artifact, a result, and a limitation. The scope covers ISO/IEC 27001, TISAX / VDA ISA, NIS2, GDPR, and the Cyber Resilience Act. Where evidence is missing, the matrix records it as missing. Where applicability requires legal assessment, it records it as NEEDS_ASSESSMENT.
-
-The boundary is stated clearly. AutoForge produces technical evidence that supports assessment and assurance. It does not issue certifications, it does not issue TISAX labels, and it does not guarantee audit outcomes. What it gives an auditor is something most systems cannot: a signed, independently verifiable record of what was tested, what passed, what failed, and what remains untested.
+Faza 1 proved what happened. Faza 2 proves what it means for assessment. One versioned matrix connects each requirement - ISO/IEC 27001, TISAX / VDA ISA, NIS2, GDPR, CRA - to its control, its test, its evidence, and its limitation. Where evidence is missing, it says missing. Where the law must decide, it says NEEDS_ASSESSMENT. AutoForge does not issue certifications, TISAX labels, or audit guarantees. What it gives an auditor is rarer: a signed, independently verifiable record of what was tested, what passed, what failed, and what remains untested.
 
 ---
 
 ## Why This Exists
 
-Most engineering teams say they deployed to Azure. That is not resilience. That is deployment.
-
-AutoForge exists for a different standard: prove the business survived, prove every transaction, and prove the evidence itself. It is built for organizations where one cloud dependency cannot be allowed to stop the business - Automotive, Finance, Insurance, and Energy.
-
-If the dependency fails, the question is not whether you have a plan. The question is whether you can prove it worked.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Almaniyada hansı real biznes problemi şirkətlərə ən çox pul itirdir və həlli üçün büdcə ayırmağa məcbur edir?
-
-
-
-Hansı problemi həll edən mütəxəssis 5–10 il sonra da yüksək dəyərli olacaq və asanlıqla əvəz edilməyəcək?
-
-
-
-AutoForge-u həmin problemə necə bağlayaq ki, layihə sadəcə GitHub demosu yox, real mühəndislik və kommersiya qabiliyyətinin sübutu olsun?
+A deployment is not a recovery. AutoForge exists for a different standard - prove the business survived, prove every transaction, prove the evidence itself - because for Automotive, Finance, Insurance and Energy, one cloud dependency cannot be allowed to stop the business. If that dependency fails, the question is not whether you have a plan. The question is whether you can prove it worked.
