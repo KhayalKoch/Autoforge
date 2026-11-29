@@ -1,16 +1,19 @@
-# Terraform
+# ========= Terraform - =========
 *.tfstate
 *.tfstate.*
 *.tfstate.backup
 .terraform/
-.terraform.lock.hcl
 *.tfplan
 *.tfvars
 !example.tfvars
+terraform/*.json
+terraform/*.tf
+terraform/tfplan
+terraform.tfstate.d/
 crash.log
 crash.*.log
 
-# AWS credentials / secrets
+# ========= AWS credentials / secrets =========
 .aws/
 *.pem
 *.key
@@ -22,34 +25,73 @@ config
 .env.*
 secrets.json
 secrets.yml
+*.json
+!package.json
+!tsconfig.json
 
-# Evidence / findings (may contain account-specific data)
+# ========= HƏSSAS - Xam Trail / Evidence - ƏSLA GETMƏSİN =========
+evidence/00-trail/
+evidence/**/00-trail/
+evidence/00-trail/**
+evidence/01-trail/
+evidence/**/01-trail/
+evidence/*-trail/
+**/*-trail/
+A1-trace/
+**/A1-trace/
+**/A1-trace/**
+00-trail/
+01-trail/
+
+# Evidence içindəki bütün xam fayllar
+evidence/**/*.png
+evidence/**/*.jpg
+evidence/**/*.jpeg
+evidence/**/*.json
+evidence/**/*.csv
+evidence/**/*.pdf
 evidence/*.json
 evidence/*.csv
 evidence/*.pdf
+evidence/*.png
+
+# Amma bu təmiz fayllar GEDƏ BİLƏR (HR üçün)
 !evidence/.gitkeep
+!evidence/Phase-0-Completion-Report.md
+!evidence/Phase-1-Completion-Report.md
+!evidence/Phase-2-Completion-Report.md
+!evidence/Phase-3-Completion-Report.md
+!evidence/Phase-4-Completion-Report.md
+!evidence/Phase-5-Completion-Report.md
 !evidence/manifests/
 !evidence/manifests/*.json
 !evidence/s3-object-lock.json
 !evidence/cloudtrail-config-summary.json
 !evidence/guardduty-findings-export.csv
 !evidence/ir-02-timeline.md
+!evidence/root-block-proof-safe.json
 
-# OS / Editor
+# ========= Visuals - GEDƏ BİLƏR =========
+!visuals/
+!visuals/**/*.png
+!visuals/**/*.jpg
+
+# ========= OS / Editor =========
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 *.swp
+desktop.ini
 
-# Logs
+# ========= Logs =========
 *.log
 
-# Python (if used for Lambda/scripts)
+# ========= Python =========
 __pycache__/
 *.pyc
 .venv/
 venv/
 
-# Node (if used anywhere)
+# ========= Node =========
 node_modules/
