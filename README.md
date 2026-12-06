@@ -66,16 +66,16 @@ So I built AutoForge to prove it, not to claim it. I built a test supplier payme
 
 ## From Assumption to Proof
 
-| What We Assume | What AutoForge Tests and Verifies |
-|---|---|
-| A recovery plan exists, so recovery will work. | Measures actual recovery time, checkpoint lag, transaction recovery gap, and results against a predefined recovery objective. |
-| A successful deployment means the business operation survived. | Reconciles the independent expected transaction set against the recovered Azure ledger, identifying missing transactions, replay attempts, duplicate business outcomes, and inconsistent transaction states. |
-| Azure is ready to serve as a recovery environment. | Tests checkpoint restoration and transaction replay in Azure Container Apps using the same recorded Docker image digest as the AWS workload. |
-| Evidence is trustworthy because our system generated it. | Uses SHA-256 hashes and AWS KMS signatures, then verifies the package offline against a separately pinned trusted public key. |
-| A running container means recovery is complete. | Counts recovery only after the first successful, business-validated supplier financial transaction in Azure. |
-| One person can approve critical actions. | Enforces separate Requester and Approver identities and requires an authorized approval before the controlled failure test. |
+AutoForge does not assume recovery works. It tests it.
 
-**The distinction matters:** operational recovery and evidence integrity are evaluated separately. A valid signature protects the integrity of signed content; it does not establish that the original source data was truthful.
+- **Recovery is measured** - RTO, checkpoint lag, and recovery gap against a predefined objective.
+- **Transactions are reconciled** - expected vs. recovered, missing and duplicate outcomes detected.
+- **Recovery is proven in Azure** - same Docker image digest, checkpoint restored, transactions replayed.
+- **Evidence is verified** - SHA-256 + AWS KMS signature, checked offline against a pinned trusted key.
+- **Recovery counts only when business works** - first validated supplier transaction in Azure, not container startup.
+- **Critical actions require approval** - separate Requester and Approver, no self-approval.
+
+Operational recovery and evidence integrity are evaluated separately. A valid signature proves the evidence was not altered. It does not prove the original data was truthful.
 
 ---
 
@@ -99,7 +99,7 @@ It follows one invoice from start to finish:
 - Payment moves through its states
 - Settlement is recorded
 - Idempotency prevents the same payment from being counted twice
-- After a cloud failure, the ledger is reconciled — what survived, what is missing, what came back twice
+- After a cloud failure, the ledger is reconciled - what survived, what is missing, what came back twice
 
 No real ERP, no banking network, no real money. Only controlled test records, so the test proves the logic, not the integration.
 
@@ -142,7 +142,7 @@ Protected evidence access is governed by a recorded Four-Eyes Approval Gate. Req
 
 ### AWS Fails On Purpose. Azure Proves It Survived.
 
-This is where the system is put to the test. The foundation is already trusted. The approval model is already proven — no one can act alone, and no evidence can be changed silently. Now that same system is subjected to a controlled, approved, and audited dependency failure.
+This is where the system is put to the test. The foundation is already trusted. The approval model is already proven - no one can act alone, and no evidence can be changed silently. Now that same system is subjected to a controlled, approved, and audited dependency failure.
 
 **Status:** `Faza 0 - Verified` | `Faza 1 - Verified, 8/8 Security Tests Passed` | `Faza 2 - In Build`
 
@@ -173,3 +173,28 @@ Faza 1 proved what happened. Faza 2 proves what it means for assessment. One ver
 ## Why This Exists
 
 A deployment is not a recovery. AutoForge exists for a different standard - prove the business survived, prove every transaction, prove the evidence itself - because for Automotive, Finance, Insurance and Energy, one cloud dependency cannot be allowed to stop the business. If that dependency fails, the question is not whether you have a plan. The question is whether you can prove it worked.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+demeli bele gonderdim readmeni ter temzdi burdan fazla faza 2 ve azure etmeye etdikde elave ele buraya. ve enesasi men sadece fotonu ve readmeni atdim githuba fileler kohne qalib githubda, sol teref yenilerdi onlarin icini yoxlayib gonderecem hele gondermemisem. yeni faza 0 ve 1 neticeler ve fileler hele getmeyib yoxlanmalidir icleri sonra getmelidir.! 
