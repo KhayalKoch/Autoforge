@@ -27,33 +27,27 @@ AutoForge cuts an *AWS* workload off from its DynamoDB ledger on purpose, recove
 
 *AWS fails on purpose. Azure proves it survived. Evidence proves we didn't lie.*
 
+> 🇩🇪 **Kurzfassung auf Deutsch:** [KURZFASSUNG.md](KURZFASSUNG.md)
+
 </div>
 
 ---
 
 ## How Security Is Enforced
 
-*A successful test must not bypass security controls. A successful result is not sufficient unless its evidence can be independently verified.*
+No test runs without approval. No evidence counts without verification.
 
 **1. Four-Eyes Approval**
-Requester and Approver are separate identities. Self-approval is rejected. Requests remain `PENDING` until an authorized approval decision. Approved access is scoped and limited to five minutes.
+Requester and Approver are separate people. No self-approval. Approved access lasts 5 minutes.
 
 **2. Security Precondition Gate**
-Before a controlled failure test executes, three security boundaries must pass:
-
-- IAM isolation
-- Evidence storage protection
-- Requester / Approver separation
-
-A failed or incomplete check blocks execution. The gate result is retained as part of the evidence record.
+Before any failure test, 3 checks must pass: IAM isolation, evidence storage protection, Requester / Approver separation. If one fails, the test does not run.
 
 **3. Evidence Integrity**
-JSON artifacts are canonicalized using RFC 8785, hashed with SHA-256, and signed using AWS KMS asymmetric ECDSA P-256. Evidence is stored in S3 with Object Lock protection.
+Evidence is canonicalized (RFC 8785), hashed (SHA-256), and signed (AWS KMS, ECDSA P-256). Stored in S3 with Object Lock.
 
 **4. Independent Offline Verification**
-A separate verifier checks the evidence package against a pinned trusted public key. It uses no AWS or Azure SDKs and requires no cloud account access.
-Tampered evidence returns `INVALID`. Missing mandatory evidence returns `INCOMPLETE`.
-A valid signature confirms the integrity of the signed content and its verification against the trusted public key. It does not establish that the original source data was truthful.
+A separate verifier checks the package against a pinned trusted key — no AWS, no Azure, no trust in the system that produced it. Tampered → `INVALID`. Missing → `INCOMPLETE`. A valid signature proves the evidence was not altered. It does not prove the original data was truthful.
 
 ## From Werk to Cloud: I Went To Find The Problem.
 
