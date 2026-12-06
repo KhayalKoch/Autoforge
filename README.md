@@ -172,29 +172,4 @@ Faza 1 proved what happened. Faza 2 proves what it means for assessment. One ver
 
 ## Why This Exists
 
-A deployment is not a recovery. AutoForge exists for a different standard - prove the business survived, prove every transaction, prove the evidence itself - because for Automotive, Finance, Insurance and Energy, one cloud dependency cannot be allowed to stop the business. If that dependency fails, the question is not whether you have a plan. The question is whether you can prove it worked.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-demeli bele gonderdim readmeni ter temzdi burdan fazla faza 2 ve azure etmeye etdikde elave ele buraya. ve enesasi men sadece fotonu ve readmeni atdim githuba fileler kohne qalib githubda, sol teref yenilerdi onlarin icini yoxlayib gonderecem hele gondermemisem. yeni faza 0 ve 1 neticeler ve fileler hele getmeyib yoxlanmalidir icleri sonra getmelidir.! 
+A deployment is not a recovery. AutoForge exists for a different standard - prove the business survived, prove every transaction, prove the evidence itself - because for Automotive, Finance, Insurance and Energy, one cloud dependency cannot be allowed to stop the business. If that dependency fails, the question is not whether you have a plan. The question is whether you can prove it worked
