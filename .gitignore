@@ -1,17 +1,27 @@
-# ========= Terraform - =========
+# Bir dəfəlik / çox həssas fayllar - getməsin
+all-assume.json
+kms-policy-workload.json
+terraform/backend.tf
+tfplan
+
+# ========= Terraform =========
 *.tfstate
 *.tfstate.*
 *.tfstate.backup
 .terraform/
 *.tfplan
 *.tfvars
-!example.tfvars
-terraform/*.json
-terraform/*.tf
-terraform/tfplan
-terraform.tfstate.d/
-crash.log
-crash.*.log
+!*.tfvars.example
+import.tf
+*.zip
+
+# Şəxsi dərs qeydləri - getməsin
+Cloud-Cyber Qeydlərim/
+**/Explanations and Commands*.md
+Ausbildung.md
+Roadmap.md
+**/Ausbildung.md
+**/Roadmap.md
 
 # ========= AWS credentials / secrets =========
 .aws/
@@ -30,18 +40,7 @@ secrets.yml
 !tsconfig.json
 
 # ========= HƏSSAS - Xam Trail / Evidence - ƏSLA GETMƏSİN =========
-evidence/00-trail/
-evidence/**/00-trail/
-evidence/00-trail/**
-evidence/01-trail/
-evidence/**/01-trail/
-evidence/*-trail/
-**/*-trail/
-A1-trace/
-**/A1-trace/
-**/A1-trace/**
-00-trail/
-01-trail/
+evidence/
 
 # Evidence içindəki bütün xam fayllar
 evidence/**/*.png
