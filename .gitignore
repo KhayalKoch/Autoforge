@@ -1,4 +1,4 @@
-# Bir dəfəlik / çox həssas fayllar - getməsin
+# One-off / highly sensitive files
 all-assume.json
 kms-policy-workload.json
 terraform/backend.tf
@@ -15,7 +15,7 @@ tfplan
 import.tf
 *.zip
 
-# Şəxsi dərs qeydləri - getməsin
+# Personal study notes
 Cloud-Cyber Qeydlərim/
 **/Explanations and Commands*.md
 Ausbildung.md
@@ -40,10 +40,10 @@ secrets.yml
 !tsconfig.json
 !regulatory-mapping/*.json
 
-# ========= HƏSSAS - Xam Trail / Evidence - ƏSLA GETMƏSİN =========
+# ========= Raw Trail / Evidence - NEVER COMMIT =========
 evidence/
 
-# ========= Visuals - GEDƏ BİLƏR =========
+# ========= Visuals =========
 !visuals/
 !visuals/**/*.png
 !visuals/**/*.jpg
