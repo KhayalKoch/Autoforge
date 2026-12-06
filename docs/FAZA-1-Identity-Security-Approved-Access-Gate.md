@@ -38,7 +38,7 @@ Think of it like a bank vault with two keys:
 | **Amazon DynamoDB** | The ledger. Stores every request, its status, who asked, who decided, when. | Audit trail is automatic. You cannot approve without leaving a record. |
 | **Amazon S3 + KMS** | The vault. Files are encrypted at rest with customer-managed keys. | Even if someone gets the disk, they get ciphertext, not files. |
 | **S3 Object Lock** | The seal. Prevents deletion or overwrite for a retention period. | Evidence cannot be quietly deleted or replaced after the fact. |
-| **【entity-AWS CloudTrail¦canonical_name=AWS】 + EventBridge + 【entity-SNS¦canonical_name=SNS】** | The alarm. Logs everything, alerts on sensitive actions. | If something unusual happens, someone knows immediately. |
+| **AWS CloudTrail + EventBridge + SNS** | The alarm. Logs everything, alerts on sensitive actions. | If something unusual happens, someone knows immediately. |
 | **Service Control Policies (SCPs)** | The constitution. Blocks dangerous actions at the organization level, e.g. deleting KMS keys. | Even an admin cannot accidentally disable core protections. |
 
 ---
